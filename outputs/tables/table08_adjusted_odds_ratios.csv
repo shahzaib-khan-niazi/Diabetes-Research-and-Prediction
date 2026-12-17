@@ -1,0 +1,22 @@
+Variable,Variable_Label,Reference_Unit,Odds_Ratio,OR_95CI_Lower,OR_95CI_Upper,p_value,VIF,Significant_0_05
+CholCheck,Cholesterol Check (Past 5 Yrs),0 (No check),3.4695,3.0331,3.9686,1.5760939309369428e-73,1.033,True
+HighBP,High Blood Pressure,0 (No high BP),2.1331,2.0723,2.1957,0.0,1.331,True
+HighChol,High Cholesterol,0 (No high cholesterol),1.7834,1.7365,1.8315,0.0,1.173,True
+GenHlth,Self-Rated General Health,Per 1-unit worsening,1.7091,1.682,1.7365,0.0,1.796,True
+Sex,Biological Sex,0 (Female),1.2945,1.2608,1.3291,5.277199181415507e-82,1.075,True
+HeartDiseaseorAttack,CHD or Myocardial Infarction,0 (No CHD/MI),1.2466,1.2039,1.2909,3.24858574278772e-35,1.172,True
+Stroke,History of Stroke,0 (No stroke),1.1436,1.0887,1.2013,9.013964820656091e-08,1.081,True
+Age,Age Category (13 Ordinal Levels),Per 1-category increase,1.1316,1.1254,1.1378,0.0,1.35,True
+DiffWalk,Difficulty Walking / Climbing Stairs,0 (No difficulty),1.1311,1.0941,1.1694,4.00580083537405e-13,1.534,True
+AnyHealthcare,Any Healthcare Coverage,0 (Uninsured),1.0862,1.0172,1.1598,0.01351276900981915,1.113,True
+BMI,Body Mass Index (BMI),Per 1 kg/m^2 increase,1.0628,1.0609,1.0646,0.0,1.14,True
+NoDocbcCost,Skipped Doctor Due to Cost (12m),0 (No cost barrier),1.0181,0.9732,1.0651,0.4355059053156056,1.144,False
+MentHlth,Poor Mental Health Days (Past 30d),Per 1-day increase,0.9964,0.9947,0.998,2.108559931439169e-05,1.239,True
+PhysHlth,Poor Physical Health Days (Past 30d),Per 1-day increase,0.9926,0.9911,0.9941,3.2610378380634382e-21,1.623,True
+Smoker,Lifetime Smoking (>=100 Cigarettes),0 (Non-smoker),0.9897,0.9644,1.0156,0.4312913547821501,1.092,False
+Education,Education Level,Per 1-level increase,0.9696,0.9565,0.983,9.774959925657274e-06,1.326,True
+Veggies,Daily Vegetable Consumption (>=1/day),0 (<1/day),0.9674,0.9377,0.998,0.037241526870559365,1.112,True
+Fruits,Daily Fruit Consumption (>=1/day),0 (<1/day),0.9513,0.9261,0.9772,0.0002653557328313674,1.113,True
+Income,Annual Household Income,Per 1-level increase,0.9498,0.9432,0.9565,3.734904746841319e-47,1.504,True
+PhysActivity,Leisure-Time Physical Activity (30d),0 (Inactive),0.9495,0.923,0.9768,0.0003354179550982502,1.157,True
+HvyAlcoholConsump,Heavy Alcohol Consumption,0 (Not heavy drinker),0.4634,0.4297,0.4997,1.1609338606380596e-88,1.024,True

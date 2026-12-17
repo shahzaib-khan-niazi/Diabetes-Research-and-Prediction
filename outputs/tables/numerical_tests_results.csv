@@ -1,0 +1,4 @@
+Variable,Mean_NoDiab,Mean_Diab,Welch_t,t_p_value,Cohens_d,Median_NoDiab,Median_Diab,MannWhitney_U,U_p_value,Rank_Biserial_r
+BMI,27.81,31.94,99.92,0.0,0.6414,27.0,31.0,5311898347.5,0.0,0.3766
+MentHlth,2.98,4.46,29.69,7.929124395108997e-192,0.2006,0.0,0.0,4069109912.5,1.750549040620507e-90,0.0546
+PhysHlth,3.64,7.95,68.97,0.0,0.5022,0.0,1.0,4730776407.0,0.0,0.226

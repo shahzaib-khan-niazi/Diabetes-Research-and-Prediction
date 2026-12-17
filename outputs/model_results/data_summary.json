@@ -1,0 +1,15 @@
+{
+  "n_rows": 253680,
+  "n_cols": 22,
+  "n_features": 21,
+  "missing_total": 0,
+  "n_duplicates": 24206,
+  "duplicate_pct": 9.54,
+  "target_no_diabetes": 218334,
+  "target_diabetes_prediabetes": 35346,
+  "pct_no_diabetes": 86.07,
+  "pct_diabetes_prediabetes": 13.93,
+  "imbalance_ratio": 6.18,
+  "uci_id": 891,
+  "dataset_name": "CDC Diabetes Health Indicators"
+}

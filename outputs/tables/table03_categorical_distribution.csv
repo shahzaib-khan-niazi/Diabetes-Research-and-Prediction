@@ -1,0 +1,63 @@
+Variable,Variable_Label,Category_Code,Category_Label,Valid_Count,Frequency,Percentage,Diabetes_Prevalence_Pct
+Diabetes_binary,Diabetes / Prediabetes Status,0,0 (No Diabetes),253680,218334,86.07,
+Diabetes_binary,Diabetes / Prediabetes Status,1,1 (Prediabetes/Diabetes),253680,35346,13.93,
+HighBP,High Blood Pressure,0,0 (No),253680,144851,57.1,6.04
+HighBP,High Blood Pressure,1,1 (Yes),253680,108829,42.9,24.45
+HighChol,High Cholesterol,0,0 (No),253680,146089,57.59,7.98
+HighChol,High Cholesterol,1,1 (Yes),253680,107591,42.41,22.01
+CholCheck,Cholesterol Check (Past 5 Yrs),0,0 (No),253680,9470,3.73,2.54
+CholCheck,Cholesterol Check (Past 5 Yrs),1,1 (Yes),253680,244210,96.27,14.37
+Smoker,Lifetime Smoking (>=100 Cigarettes),0,0 (No),253680,141257,55.68,12.06
+Smoker,Lifetime Smoking (>=100 Cigarettes),1,1 (Yes),253680,112423,44.32,16.29
+Stroke,History of Stroke,0,0 (No),253680,243388,95.94,13.18
+Stroke,History of Stroke,1,1 (Yes),253680,10292,4.06,31.75
+HeartDiseaseorAttack,CHD or Myocardial Infarction,0,0 (No),253680,229787,90.58,11.95
+HeartDiseaseorAttack,CHD or Myocardial Infarction,1,1 (Yes),253680,23893,9.42,32.97
+PhysActivity,Leisure-Time Physical Activity (30d),0,0 (No),253680,61760,24.35,21.14
+PhysActivity,Leisure-Time Physical Activity (30d),1,1 (Yes),253680,191920,75.65,11.61
+Fruits,Daily Fruit Consumption (>=1/day),0,0 (No),253680,92782,36.57,15.79
+Fruits,Daily Fruit Consumption (>=1/day),1,1 (Yes),253680,160898,63.43,12.86
+Veggies,Daily Vegetable Consumption (>=1/day),0,0 (No),253680,47839,18.86,18.0
+Veggies,Daily Vegetable Consumption (>=1/day),1,1 (Yes),253680,205841,81.14,12.99
+HvyAlcoholConsump,Heavy Alcohol Consumption,0,0 (No),253680,239424,94.38,14.42
+HvyAlcoholConsump,Heavy Alcohol Consumption,1,1 (Yes),253680,14256,5.62,5.84
+AnyHealthcare,Any Healthcare Coverage,0,0 (No),253680,12417,4.89,11.45
+AnyHealthcare,Any Healthcare Coverage,1,1 (Yes),253680,241263,95.11,14.06
+NoDocbcCost,Skipped Doctor Due to Cost (12m),0,0 (No),253680,232326,91.58,13.6
+NoDocbcCost,Skipped Doctor Due to Cost (12m),1,1 (Yes),253680,21354,8.42,17.52
+DiffWalk,Difficulty Walking / Climbing Stairs,0,0 (No),253680,211005,83.18,10.53
+DiffWalk,Difficulty Walking / Climbing Stairs,1,1 (Yes),253680,42675,16.82,30.75
+Sex,Biological Sex,0,0 (Female),253680,141974,55.97,12.97
+Sex,Biological Sex,1,1 (Male),253680,111706,44.03,15.16
+GenHlth,Self-Rated General Health,1,1 (Excellent),253680,45299,17.86,2.52
+GenHlth,Self-Rated General Health,2,2 (Very Good),253680,89084,35.12,7.16
+GenHlth,Self-Rated General Health,3,3 (Good),253680,75646,29.82,17.79
+GenHlth,Self-Rated General Health,4,4 (Fair),253680,31570,12.44,31.01
+GenHlth,Self-Rated General Health,5,5 (Poor),253680,12081,4.76,37.89
+Age,Age Category (13 Ordinal Levels),1,1 (18-24),253680,5700,2.25,1.37
+Age,Age Category (13 Ordinal Levels),2,2 (25-29),253680,7598,3.0,1.84
+Age,Age Category (13 Ordinal Levels),3,3 (30-34),253680,11123,4.38,2.82
+Age,Age Category (13 Ordinal Levels),4,4 (35-39),253680,13823,5.45,4.53
+Age,Age Category (13 Ordinal Levels),5,5 (40-44),253680,16157,6.37,6.5
+Age,Age Category (13 Ordinal Levels),6,6 (45-49),253680,19819,7.81,8.79
+Age,Age Category (13 Ordinal Levels),7,7 (50-54),253680,26314,10.37,11.74
+Age,Age Category (13 Ordinal Levels),8,8 (55-59),253680,30832,12.15,13.83
+Age,Age Category (13 Ordinal Levels),9,9 (60-64),253680,33244,13.1,17.25
+Age,Age Category (13 Ordinal Levels),10,10 (65-69),253680,32194,12.69,20.37
+Age,Age Category (13 Ordinal Levels),11,11 (70-74),253680,23533,9.28,21.85
+Age,Age Category (13 Ordinal Levels),12,12 (75-79),253680,15980,6.3,21.3
+Age,Age Category (13 Ordinal Levels),13,13 (80+),253680,17363,6.84,18.48
+Education,Education Level,1,1 (Never attended/K),253680,174,0.07,27.01
+Education,Education Level,2,2 (Grades 1-8),253680,4043,1.59,29.26
+Education,Education Level,3,3 (Grades 9-11),253680,9478,3.74,24.22
+Education,Education Level,4,4 (High school/GED),253680,62750,24.74,17.64
+Education,Education Level,5,5 (Some college),253680,69910,27.56,14.81
+Education,Education Level,6,6 (College 4+ yrs),253680,107325,42.31,9.69
+Income,Annual Household Income,1,1 (<$10k),253680,9811,3.87,24.29
+Income,Annual Household Income,2,2 ($10k-<$15k),253680,11783,4.64,26.19
+Income,Annual Household Income,3,3 ($15k-<$20k),253680,15994,6.3,22.31
+Income,Annual Household Income,4,4 ($20k-<$25k),253680,20135,7.94,20.13
+Income,Annual Household Income,5,5 ($25k-<$35k),253680,25883,10.2,17.4
+Income,Annual Household Income,6,6 ($35k-<$50k),253680,36470,14.38,14.51
+Income,Annual Household Income,7,7 ($50k-<$75k),253680,43219,17.04,12.18
+Income,Annual Household Income,8,8 (>=$75k),253680,90385,35.63,7.96

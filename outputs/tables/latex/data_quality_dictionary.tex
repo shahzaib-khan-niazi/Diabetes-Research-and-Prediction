@@ -1,0 +1,28 @@
+\begin{tabular}{llllllrrrrrl}
+\toprule
+Variable & Label & Role & Variable\_Type & Dtype & Units\_Coding & Missing\_Count & Missing\_Pct & Unique\_Values & Min & Max & Description \\
+\midrule
+HighBP & High Blood Pressure & Predictor & Binary & int64 & 0=No, 1=Yes & 0 & 0.0000 & 2 & 0.0000 & 1.0000 & 0 = no high BP 1 = high BP \\
+HighChol & High Cholesterol & Predictor & Binary & int64 & 0=No, 1=Yes & 0 & 0.0000 & 2 & 0.0000 & 1.0000 & 0 = no high cholesterol 1 = high cholesterol \\
+CholCheck & Cholesterol Check (Past 5 Yrs) & Predictor & Binary & int64 & 0=No, 1=Yes & 0 & 0.0000 & 2 & 0.0000 & 1.0000 & 0 = no cholesterol check in 5 years 1 = yes cholesterol check in 5 years \\
+BMI & Body Mass Index (BMI) & Predictor & Numerical (Continuous/Int) & int64 & kg/m\textasciicircum 2 & 0 & 0.0000 & 84 & 12.0000 & 98.0000 & Body Mass Index \\
+Smoker & Lifetime Smoking (>=100 Cigarettes) & Predictor & Binary & int64 & 0=No, 1=Yes & 0 & 0.0000 & 2 & 0.0000 & 1.0000 & Have you smoked at least 100 cigarettes in your entire life? [Note: 5 packs = 100 cigarettes] 0 = no 1 = yes \\
+Stroke & History of Stroke & Predictor & Binary & int64 & 0=No, 1=Yes & 0 & 0.0000 & 2 & 0.0000 & 1.0000 & (Ever told) you had a stroke. 0 = no 1 = yes \\
+HeartDiseaseorAttack & CHD or Myocardial Infarction & Predictor & Binary & int64 & 0=No, 1=Yes & 0 & 0.0000 & 2 & 0.0000 & 1.0000 & coronary heart disease (CHD) or myocardial infarction (MI) 0 = no 1 = yes \\
+PhysActivity & Leisure-Time Physical Activity (30d) & Predictor & Binary & int64 & 0=No, 1=Yes & 0 & 0.0000 & 2 & 0.0000 & 1.0000 & physical activity in past 30 days - not including job 0 = no 1 = yes \\
+Fruits & Daily Fruit Consumption (>=1/day) & Predictor & Binary & int64 & 0=No, 1=Yes & 0 & 0.0000 & 2 & 0.0000 & 1.0000 & Consume Fruit 1 or more times per day 0 = no 1 = yes \\
+Veggies & Daily Vegetable Consumption (>=1/day) & Predictor & Binary & int64 & 0=No, 1=Yes & 0 & 0.0000 & 2 & 0.0000 & 1.0000 & Consume Vegetables 1 or more times per day 0 = no 1 = yes \\
+HvyAlcoholConsump & Heavy Alcohol Consumption & Predictor & Binary & int64 & 0=No, 1=Yes & 0 & 0.0000 & 2 & 0.0000 & 1.0000 & Heavy drinkers (adult men having more than 14 drinks per week and adult women having more than 7 drinks per week) 0 = no 1 = yes \\
+AnyHealthcare & Any Healthcare Coverage & Predictor & Binary & int64 & 0=No, 1=Yes & 0 & 0.0000 & 2 & 0.0000 & 1.0000 & Have any kind of health care coverage, including health insurance, prepaid plans such as HMO, etc. 0 = no 1 = yes \\
+NoDocbcCost & Skipped Doctor Due to Cost (12m) & Predictor & Binary & int64 & 0=No, 1=Yes & 0 & 0.0000 & 2 & 0.0000 & 1.0000 & Was there a time in the past 12 months when you needed to see a doctor but could not because of cost? 0 = no 1 = yes \\
+GenHlth & Self-Rated General Health & Predictor & Ordinal (1-5) & int64 & 1=Excellent to 5=Poor & 0 & 0.0000 & 5 & 1.0000 & 5.0000 & Would you say that in general your health is: scale 1-5 1 = excellent 2 = very good 3 = good 4 = fair 5 = poor \\
+MentHlth & Poor Mental Health Days (Past 30d) & Predictor & Numerical (Discrete) & int64 & days (0-30) & 0 & 0.0000 & 31 & 0.0000 & 30.0000 & Now thinking about your mental health, which includes stress, depression, and problems with emotions, for how many days during the past 30 days was your mental health not good? scale 1-30 days \\
+PhysHlth & Poor Physical Health Days (Past 30d) & Predictor & Numerical (Discrete) & int64 & days (0-30) & 0 & 0.0000 & 31 & 0.0000 & 30.0000 & Now thinking about your physical health, which includes physical illness and injury, for how many days during the past 30 days was your physical health not good? scale 1-30 days \\
+DiffWalk & Difficulty Walking / Climbing Stairs & Predictor & Binary & int64 & 0=No, 1=Yes & 0 & 0.0000 & 2 & 0.0000 & 1.0000 & Do you have serious difficulty walking or climbing stairs? 0 = no 1 = yes \\
+Sex & Biological Sex & Predictor & Binary & int64 & 0=Female, 1=Male & 0 & 0.0000 & 2 & 0.0000 & 1.0000 & 0 = female 1 = male \\
+Age & Age Category (13 Ordinal Levels) & Predictor & Ordinal (1-13) & int64 & 1=18-24 to 13=80+ & 0 & 0.0000 & 13 & 1.0000 & 13.0000 & 13-level age category (\_AGEG5YR see codebook) 1 = 18-24 9 = 60-64 13 = 80 or older \\
+Education & Education Level & Predictor & Ordinal (1-6) & int64 & 1=None/K to 6=College 4+y & 0 & 0.0000 & 6 & 1.0000 & 6.0000 & Education level (EDUCA see codebook) scale 1-6 1 = Never attended school or only kindergarten 2 = Grades 1 through 8 (Elementary) 3 = Grades 9 through 11 (Some high school) 4 = Grade 12 or GED (High school graduate) 5 = College 1 year to 3 years (Some college or technical school) 6 = College 4 years or more (College graduate) \\
+Income & Annual Household Income & Predictor & Ordinal (1-8) & int64 & 1=<\$10k to 8=>=\$75k & 0 & 0.0000 & 8 & 1.0000 & 8.0000 & Income scale (INCOME2 see codebook) scale 1-8 1 = less than \$10,000 5 = less than \$35,000 8 = \$75,000 or more \\
+Diabetes\_binary & Diabetes / Prediabetes Status & Target & Binary Target & int64 & 0=No, 1=Prediabetes/Diabetes & 0 & 0.0000 & 2 & 0.0000 & 1.0000 & 0 = no diabetes 1 = prediabetes or diabetes \\
+\bottomrule
+\end{tabular}
