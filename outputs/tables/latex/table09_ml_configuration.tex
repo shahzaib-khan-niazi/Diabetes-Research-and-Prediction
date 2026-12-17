@@ -1,10 +1,10 @@
 \begin{tabular}{llllll}
 \toprule
-Model & Preprocessing & Imbalance\_Strategy & Tuning\_Method & Search\_Space & Selected\_Hyperparameters \\
+Model & Preprocessing & Imbalance\_Strategy & Nested\_CV\_Design & Search\_Space & Final\_Train\_Selected\_Hyperparameters \\
 \midrule
-Logistic Regression & StandardScaler (fit on train folds) & class\_weight='balanced' & RandomizedSearchCV (4 iter, 5-fold) & clf\_\_C in [0.01, 0.1, 1.0, 10.0]; class\_weight='balanced' & C=0.01, solver=lbfgs, max\_iter=1000, class\_weight=balanced \\
-Decision Tree & None (tree-based) & class\_weight='balanced' & RandomizedSearchCV (8 iter, 5-fold) & max\_depth in [5,7,10,12]; min\_samples\_leaf in [20,50,100]; min\_samples\_split in [50,100,200]; class\_weight='balanced' & max\_depth=10, min\_samples\_leaf=100, min\_samples\_split=200, class\_weight=balanced \\
-Random Forest & None (tree-based) & class\_weight='balanced' & RandomizedSearchCV (6 iter, 3-fold) & n\_estimators in [100,150]; max\_depth in [10,14,18]; min\_samples\_leaf in [20,50]; class\_weight='balanced' & n\_estimators=150, max\_depth=14, min\_samples\_leaf=20, class\_weight=balanced \\
-XGBoost & None (gradient-boosted trees) & scale\_pos\_weight=6.177 & RandomizedSearchCV (8 iter, 5-fold) & n\_estimators in [100,200]; max\_depth in [3,5,7]; lr in [0.05,0.1]; subsample in [0.8,1.0]; scale\_pos\_weight=6.177 & n\_estimators=100, max\_depth=5, learning\_rate=0.1, subsample=0.8, scale\_pos\_weight=6.177 \\
+Logistic Regression & ColumnTransformer(StandardScaler) inside Pipeline & class\_weight='balanced' & 5-Fold Outer Stratified CV x 5-Fold Inner Stratified CV & GridSearchCV: clf\_\_C in [0.01, 0.1, 1.0, 10.0] & \{'clf\_\_C': 0.01\} \\
+Decision Tree & ColumnTransformer(passthrough) inside Pipeline & class\_weight='balanced' & 5-Fold Outer Stratified CV x 5-Fold Inner Stratified CV & RandomizedSearchCV (6 iter): max\_depth [5,7,10,12], min\_samples\_leaf [20,50,100], min\_samples\_split [50,100,200] & \{'clf\_\_min\_samples\_split': 200, 'clf\_\_min\_samples\_leaf': 100, 'clf\_\_max\_depth': 10\} \\
+Random Forest & ColumnTransformer(passthrough) inside Pipeline & class\_weight='balanced' & 5-Fold Outer Stratified CV x 5-Fold Inner Stratified CV & RandomizedSearchCV (4 iter): n\_estimators [100,150], max\_depth [10,14,18], min\_samples\_leaf [20,50] & \{'clf\_\_n\_estimators': 150, 'clf\_\_min\_samples\_leaf': 20, 'clf\_\_max\_depth': 18\} \\
+XGBoost & ColumnTransformer(passthrough) inside Pipeline & scale\_pos\_weight=6.177 (fit per outer fold) & 5-Fold Outer Stratified CV x 5-Fold Inner Stratified CV & RandomizedSearchCV (6 iter): n\_estimators [100,200], max\_depth [3,5,7], learning\_rate [0.05,0.1], subsample [0.8,1.0] & \{'clf\_\_subsample': 0.8, 'clf\_\_n\_estimators': 100, 'clf\_\_max\_depth': 5, 'clf\_\_learning\_rate': 0.1\} \\
 \bottomrule
 \end{tabular}

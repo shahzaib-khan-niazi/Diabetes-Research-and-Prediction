@@ -294,3 +294,90 @@ def generate_all_figures(df, table5_chi, table7_logit, ml_res, shap_res):
                  fontweight="bold", color=NAVY)
     ax.legend(loc="upper left")
     _save_fig(fig, "fig15_calibration_plots")
+
+
+def generate_nested_cv_figures(nested_fold_df: pd.DataFrame, nested_summary_df: pd.DataFrame):
+    """Generate 4 publication-quality Nested 5x5 Stratified CV figures (PNG 300 DPI, PDF, SVG)."""
+    if nested_fold_df.empty or nested_summary_df.empty:
+        return
+
+    models = nested_summary_df["Model"].tolist()
+    pal = [MED_BLUE, ORANGE, TEAL, RED]
+
+    # 16. Nested CV ROC-AUC Comparison (Mean ± SD + individual fold markers)
+    fig, ax = plt.subplots(figsize=(8.2, 5.2))
+    means = nested_summary_df["ROC_AUC_Mean"].values
+    sds = nested_summary_df["ROC_AUC_SD"].values
+    x = np.arange(len(models))
+    bars = ax.bar(x, means, yerr=sds, capsize=6, color=pal, edgecolor=NAVY, width=0.52, alpha=0.88)
+    for i, mname in enumerate(models):
+        f_vals = nested_fold_df.loc[nested_fold_df["Model"] == mname, "ROC_AUC"].values
+        ax.scatter(np.full_like(f_vals, x[i]), f_vals, color=NAVY, zorder=4, s=28, alpha=0.85,
+                   label="Outer Fold Score" if i == 0 else "")
+        ax.text(x[i], means[i] + sds[i] + 0.0025, f"{means[i]:.4f} ± {sds[i]:.4f}",
+                ha="center", va="bottom", fontsize=8.5, fontweight="bold")
+    ax.set_xticks(x)
+    ax.set_xticklabels(models)
+    ax.set_ylim(0.78, max(means + sds) + 0.018)
+    ax.set_ylabel("Outer-Fold ROC-AUC")
+    ax.set_title("Figure 16: Nested 5x5 Stratified CV ROC-AUC Comparison (Mean ± SD)", fontweight="bold", color=NAVY)
+    ax.legend(loc="lower right")
+    _save_fig(fig, "fig16_nested_cv_roc_auc")
+
+    # 17. Nested CV PR-AUC Comparison (Mean ± SD + individual fold markers)
+    fig, ax = plt.subplots(figsize=(8.2, 5.2))
+    pr_means = nested_summary_df["PR_AUC_Mean"].values
+    pr_sds = nested_summary_df["PR_AUC_SD"].values
+    ax.bar(x, pr_means, yerr=pr_sds, capsize=6, color=pal, edgecolor=NAVY, width=0.52, alpha=0.88)
+    for i, mname in enumerate(models):
+        f_vals = nested_fold_df.loc[nested_fold_df["Model"] == mname, "PR_AUC"].values
+        ax.scatter(np.full_like(f_vals, x[i]), f_vals, color=NAVY, zorder=4, s=28, alpha=0.85,
+                   label="Outer Fold Score" if i == 0 else "")
+        ax.text(x[i], pr_means[i] + pr_sds[i] + 0.003, f"{pr_means[i]:.4f} ± {pr_sds[i]:.4f}",
+                ha="center", va="bottom", fontsize=8.5, fontweight="bold")
+    ax.set_xticks(x)
+    ax.set_xticklabels(models)
+    ax.set_ylim(0.34, max(pr_means + pr_sds) + 0.025)
+    ax.set_ylabel("Outer-Fold PR-AUC (Average Precision)")
+    ax.set_title("Figure 17: Nested 5x5 Stratified CV PR-AUC Comparison (Mean ± SD)", fontweight="bold", color=NAVY)
+    ax.legend(loc="lower right")
+    _save_fig(fig, "fig17_nested_cv_pr_auc")
+
+    # 18. Multi-Metric Nested CV Comparison with Mean & SD Error Bars
+    metrics = ["ROC_AUC", "PR_AUC", "Recall", "Specificity", "Precision", "F1_Score", "Accuracy"]
+    fig, ax = plt.subplots(figsize=(12.5, 5.6))
+    width = 0.19
+    xm = np.arange(len(metrics))
+    for i, (mname, col) in enumerate(zip(models, pal)):
+        row = nested_summary_df[nested_summary_df["Model"] == mname].iloc[0]
+        m_vals = [row[f"{m}_Mean"] for m in metrics]
+        s_vals = [row[f"{m}_SD"] for m in metrics]
+        ax.bar(xm + (i - 1.5) * width, m_vals, width=width, yerr=s_vals, capsize=3,
+               label=mname, color=col, edgecolor=NAVY, alpha=0.9)
+    ax.set_xticks(xm)
+    ax.set_xticklabels([m.replace("_", " ") for m in metrics])
+    ax.set_ylim(0, 1.0)
+    ax.set_ylabel("Outer-Fold Score (Mean ± SD)")
+    ax.set_title("Figure 18: Nested 5x5 Stratified CV Multi-Metric Comparison (Mean ± SD)", fontweight="bold", color=NAVY)
+    ax.legend(title="Model", loc="upper right")
+    _save_fig(fig, "fig18_nested_cv_summary_errbars")
+
+    # 19. Fold-Wise Performance Across Outer Folds (1-5)
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4.8))
+    for ax, metric, title in zip(
+        axes,
+        ["ROC_AUC", "PR_AUC", "F1_Score"],
+        ["A. Outer-Fold ROC-AUC", "B. Outer-Fold PR-AUC", "C. Outer-Fold F1-Score"]
+    ):
+        for mname, col in zip(models, pal):
+            sub = nested_fold_df[nested_fold_df["Model"] == mname].sort_values("Outer_Fold")
+            ax.plot(sub["Outer_Fold"], sub[metric], marker="o", linewidth=2.0, label=mname, color=col)
+        ax.set_xticks([1, 2, 3, 4, 5])
+        ax.set_xlabel("Outer CV Fold")
+        ax.set_ylabel(metric.replace("_", " "))
+        ax.set_title(title, fontweight="bold")
+        ax.legend(loc="best", fontsize=8.0)
+    fig.suptitle("Figure 19: Fold-Wise Generalization Stability Across 5 Outer Stratified Folds",
+                 fontsize=12.5, fontweight="bold", color=NAVY, y=1.02)
+    plt.tight_layout()
+    _save_fig(fig, "fig19_nested_cv_fold_performance")

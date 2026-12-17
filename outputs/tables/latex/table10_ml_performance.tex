@@ -1,10 +1,10 @@
-\begin{tabular}{lrrrrrrrrrrrr}
+\begin{tabular}{lrrrrrrrrrrrrr}
 \toprule
-Model & CV\_ROC\_AUC & Test\_Accuracy & Test\_Precision & Test\_Recall & Test\_Specificity & Test\_F1 & Test\_ROC\_AUC & Test\_PR\_AUC & TN & FP & FN & TP \\
+Model & Nested\_CV\_ROC\_AUC\_Mean & Nested\_CV\_ROC\_AUC\_SD & Test\_Accuracy & Test\_Precision & Test\_Recall & Test\_Specificity & Test\_F1 & Test\_ROC\_AUC & Test\_PR\_AUC & TN & FP & FN & TP \\
 \midrule
-Logistic Regression & 0.8233 & 0.7315 & 0.3107 & 0.7611 & 0.7267 & 0.4413 & 0.8196 & 0.3926 & 31733 & 11934 & 1689 & 5380 \\
-Decision Tree & 0.8169 & 0.7133 & 0.2969 & 0.7728 & 0.7037 & 0.4290 & 0.8140 & 0.4033 & 30729 & 12938 & 1606 & 5463 \\
-Random Forest & 0.8286 & 0.7401 & 0.3187 & 0.7601 & 0.7369 & 0.4491 & 0.8245 & 0.4189 & 32179 & 11488 & 1696 & 5373 \\
-XGBoost & 0.8308 & 0.7212 & 0.3068 & 0.7949 & 0.7093 & 0.4428 & 0.8271 & 0.4247 & 30974 & 12693 & 1450 & 5619 \\
+Logistic Regression & 0.8233 & 0.0016 & 0.7315 & 0.3107 & 0.7611 & 0.7267 & 0.4413 & 0.8196 & 0.3926 & 31733 & 11934 & 1689 & 5380 \\
+Decision Tree & 0.8164 & 0.0022 & 0.7133 & 0.2969 & 0.7728 & 0.7037 & 0.4290 & 0.8140 & 0.4033 & 30729 & 12938 & 1606 & 5463 \\
+Random Forest & 0.8283 & 0.0025 & 0.7458 & 0.3227 & 0.7505 & 0.7450 & 0.4513 & 0.8245 & 0.4200 & 32533 & 11134 & 1764 & 5305 \\
+XGBoost & 0.8308 & 0.0025 & 0.7218 & 0.3075 & 0.7956 & 0.7099 & 0.4435 & 0.8273 & 0.4248 & 30999 & 12668 & 1445 & 5624 \\
 \bottomrule
 \end{tabular}

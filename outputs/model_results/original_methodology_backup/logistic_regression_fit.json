@@ -1,0 +1,17 @@
+{
+  "n_obs": 253680,
+  "log_likelihood": -81091.82,
+  "ll_null": -102423.52,
+  "llr_chi2": 42663.41,
+  "llr_pvalue": 0.0,
+  "pseudo_r2_mcfadden": 0.2083,
+  "pseudo_r2_nagelkerke": 0.2794,
+  "aic": 162227.63,
+  "bic": 162457.4,
+  "max_vif": 1.796,
+  "in_sample_roc_auc": 0.8221,
+  "in_sample_brier_score": 0.099,
+  "hosmer_lemeshow_chi2": 658.22,
+  "hosmer_lemeshow_df": 8,
+  "hosmer_lemeshow_p": 0.0
+}

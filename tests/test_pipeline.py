@@ -59,9 +59,25 @@ def test_figures_exist_all_formats():
     pngs = list(FIG_PNG_DIR.glob("fig*.png"))
     pdfs = list(FIG_PDF_DIR.glob("fig*.pdf"))
     svgs = list(FIG_SVG_DIR.glob("fig*.svg"))
-    assert len(pngs) == 15
-    assert len(pdfs) == 15
-    assert len(svgs) == 15
+    assert len(pngs) == 19
+    assert len(pdfs) == 19
+    assert len(svgs) == 19
+
+
+def test_nested_cv_outputs():
+    for fname in [
+        "nested_cv_fold_results.csv",
+        "nested_cv_summary.csv",
+        "nested_cv_best_parameters.csv",
+        "final_test_set_results.csv",
+        "final_confusion_matrices.csv",
+    ]:
+        p = MODEL_RESULTS_DIR / fname
+        assert p.exists(), f"Missing nested CV output: {p}"
+    folds = pd.read_csv(MODEL_RESULTS_DIR / "nested_cv_fold_results.csv")
+    assert len(folds) == 20  # 4 models x 5 outer folds
+    summary = pd.read_csv(MODEL_RESULTS_DIR / "nested_cv_summary.csv")
+    assert len(summary) == 4
 
 
 def test_models_and_results():

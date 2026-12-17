@@ -21,19 +21,19 @@ Prediabetes/Diabetes (1)       0.30      0.77      0.43      7069
 === Random Forest ===
                           precision    recall  f1-score   support
 
-         No Diabetes (0)       0.95      0.74      0.83     43667
-Prediabetes/Diabetes (1)       0.32      0.76      0.45      7069
+         No Diabetes (0)       0.95      0.75      0.83     43667
+Prediabetes/Diabetes (1)       0.32      0.75      0.45      7069
 
-                accuracy                           0.74     50736
-               macro avg       0.63      0.75      0.64     50736
-            weighted avg       0.86      0.74      0.78     50736
+                accuracy                           0.75     50736
+               macro avg       0.64      0.75      0.64     50736
+            weighted avg       0.86      0.75      0.78     50736
 
 === XGBoost ===
                           precision    recall  f1-score   support
 
          No Diabetes (0)       0.96      0.71      0.81     43667
-Prediabetes/Diabetes (1)       0.31      0.79      0.44      7069
+Prediabetes/Diabetes (1)       0.31      0.80      0.44      7069
 
                 accuracy                           0.72     50736
                macro avg       0.63      0.75      0.63     50736
-            weighted avg       0.86      0.72      0.76     50736
+            weighted avg       0.87      0.72      0.76     50736

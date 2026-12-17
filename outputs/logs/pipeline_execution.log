@@ -1,16 +1,16 @@
-2026-12-17 23:16:44,698 [INFO] Starting reproducible Diabetes Research Pipeline...
-2026-12-17 23:16:45,685 [INFO] Loaded dataset: 253680 rows x 22 cols (0 missing).
-2026-12-17 23:16:46,747 [INFO] Computed descriptive tables (Tables 2, 3, 4).
-2026-12-17 23:16:47,939 [INFO] Computed inferential tests with BH FDR correction (Tables 5, 6).
-2026-12-17 23:17:09,522 [INFO] Fitted multivariable Logit: Pseudo-R2=0.2083, max VIF=1.796
-2026-12-17 23:18:31,200 [INFO] Completed ML evaluation on untouched test set (n=50736).
-2026-12-17 23:18:32,509 [INFO] Completed SHAP TreeExplainer analysis (n=2,000 test subsample).
-2026-12-17 23:18:35,080 [INFO] Exported 15 tables to CSV, LaTeX, and C:\Users\shahz\OneDrive\Desktop\Diabetes_Risk_Prediction\outputs\tables\Research_Tables.xlsx.
-2026-12-17 23:18:56,107 [INFO] Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
-2026-12-17 23:18:56,393 [INFO] Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
-2026-12-17 23:19:02,711 [INFO] Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
-2026-12-17 23:19:03,090 [INFO] Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
-2026-12-17 23:19:03,714 [INFO] Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
-2026-12-17 23:19:04,003 [INFO] Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
-2026-12-17 23:19:42,097 [INFO] Generated 15 publication-quality figures in PNG (300 DPI), PDF, and SVG formats.
-2026-12-17 23:19:42,097 [INFO] Pipeline completed successfully at 2026-12-17T23:19:42.097255.
+2026-12-18 00:53:52,962 [INFO] Starting reproducible Diabetes Research Pipeline...
+2026-12-18 00:53:54,634 [INFO] Loaded dataset: 253680 rows x 22 cols (0 missing).
+2026-12-18 00:53:55,793 [INFO] Computed descriptive tables (Tables 2, 3, 4).
+2026-12-18 00:53:57,748 [INFO] Computed inferential tests with BH FDR correction (Tables 5, 6).
+2026-12-18 00:54:42,604 [INFO] Fitted multivariable Logit: Pseudo-R2=0.2083, max VIF=1.796
+2026-12-18 01:20:29,208 [INFO] Completed Nested 5x5 CV and untouched test-set evaluation (n=50736).
+2026-12-18 01:20:31,535 [INFO] Completed SHAP TreeExplainer analysis (n=2,000 test subsample).
+2026-12-18 01:20:34,322 [INFO] Exported 20 tables to CSV, LaTeX, and C:\Users\shahz\OneDrive\Desktop\Diabetes_Risk_Prediction\outputs\tables\Research_Tables.xlsx.
+2026-12-18 01:20:45,597 [INFO] Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-18 01:20:45,914 [INFO] Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-18 01:20:51,088 [INFO] Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-18 01:20:51,306 [INFO] Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-18 01:20:51,773 [INFO] Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-18 01:20:52,048 [INFO] Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-18 01:21:38,472 [INFO] Generated 19 publication-quality figures in PNG (300 DPI), PDF, and SVG formats.
+2026-12-18 01:21:38,472 [INFO] Pipeline completed successfully at 2026-12-18T01:21:38.472920.

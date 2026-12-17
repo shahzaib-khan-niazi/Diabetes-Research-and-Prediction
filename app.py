@@ -196,9 +196,9 @@ if page.startswith("1."):
     with c2:
         kpi_card("Prediabetes / Diabetes", f"{ds['pct_diabetes_prediabetes']:.2f}%", f"{ds['target_diabetes_prediabetes']:,} Cases (6.18:1 Imbalance)")
     with c3:
-        kpi_card("Best ROC-AUC (XGBoost)", f"{xgb_auc:.4f}", "Recall: 0.7949 on Test Set (n=50,736)")
+        kpi_card("Best ROC-AUC (XGBoost)", f"{xgb_auc:.4f}", "Recall: 0.7956 on Test Set (n=50,736)")
     with c4:
-        kpi_card("Best F1-Score (Random Forest)", f"{rf_f1:.4f}", "Accuracy: 0.7401 | Precision: 0.3187")
+        kpi_card("Best F1-Score (Random Forest)", f"{rf_f1:.4f}", "Accuracy: 0.7458 | Precision: 0.3227")
 
     st.markdown("### Key Research Highlights")
     col_a, col_b = st.columns(2)
@@ -360,20 +360,21 @@ elif page.startswith("4."):
 # Page 5: Machine Learning
 # ---------------------------------------------------------------------------
 elif page.startswith("5."):
-    render_hero("Supervised Machine Learning Benchmark", "80:20 stratified split, 5-fold cross-validation, class-imbalance handling, and hyperparameter tuning.")
+    render_hero("Supervised Machine Learning Benchmark", "80:20 stratified split, Nested 5×5 Stratified Cross-Validation, and independent test-set evaluation.")
     t9 = load_table("table09_ml_configuration.csv")
-    t10 = load_table("table10_ml_performance.csv")
-    t11 = load_table("table11_cross_validation.csv")
+    t10 = load_table("final_test_set_results.csv")
+    t11 = load_table("nested_cv_summary.csv")
+    t_folds = load_table("nested_cv_fold_results.csv")
 
-    st.subheader("Table 10: Untouched Test-Set Performance (n = 50,736; Threshold = 0.50)")
+    st.subheader("Final Independent Test-Set Performance (n = 50,736; Threshold = 0.50)")
     st.dataframe(t10, use_container_width=True)
 
     st.markdown(
         """
         <div class="info-panel">
-        <b>Model Comparison Takeaway:</b> <b>XGBoost</b> achieved the highest <b>ROC-AUC (0.8271)</b>, <b>PR-AUC (0.4247)</b>,
-        and <b>Recall (0.7949)</b>, whereas <b>Random Forest</b> achieved the highest <b>Accuracy (0.7401)</b>,
-        <b>Precision (0.3187)</b>, <b>Specificity (0.7369)</b>, and <b>F1-score (0.4491)</b>.
+        <b>Model Comparison Takeaway:</b> <b>XGBoost</b> achieved the highest <b>ROC-AUC (0.8273)</b>, <b>PR-AUC (0.4248)</b>,
+        and <b>Recall (0.7956)</b>, whereas <b>Random Forest</b> achieved the highest <b>Accuracy (0.7458)</b>,
+        <b>Precision (0.3227)</b>, <b>Specificity (0.7450)</b>, and <b>F1-score (0.4513)</b>.
         </div>
         """,
         unsafe_allow_html=True,
@@ -383,11 +384,18 @@ elif page.startswith("5."):
                     var_name="Metric", value_name="Score")
     fig = px.bar(melt, x="Metric", y="Score", color="Model", barmode="group",
                  color_discrete_sequence=["#247BA0", "#D95F02", "#2A9D8F", "#101B2D"],
-                 title="Test-Set Performance Comparison Across Classifiers")
+                 title="Independent Test-Set Performance Comparison Across Classifiers")
     st.plotly_chart(fig, use_container_width=True)
 
-    st.subheader("Table 11: Five-Fold Stratified Cross-Validation Results (Mean ± SD)")
+    st.subheader("Nested 5×5 Stratified Cross-Validation Summary (Mean ± SD Across Outer Folds)")
     st.dataframe(t11, use_container_width=True)
+    with st.expander("View Fold-Level Outer CV Results (20 Model-Fold Evaluations)"):
+        st.dataframe(t_folds, use_container_width=True)
+    c_n1, c_n2 = st.columns(2)
+    with c_n1:
+        st.image(str(FIG_PNG_DIR / "fig16_nested_cv_roc_auc.png"), use_container_width=True)
+    with c_n2:
+        st.image(str(FIG_PNG_DIR / "fig17_nested_cv_pr_auc.png"), use_container_width=True)
     st.subheader("Table 9: Model Configurations & Selected Hyperparameters")
     st.dataframe(t9, use_container_width=True)
 
