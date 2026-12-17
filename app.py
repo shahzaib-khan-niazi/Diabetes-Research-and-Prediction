@@ -18,7 +18,7 @@ import streamlit as st
 from config.settings import (
     AGE_LABELS, ALL_FEATURES, ASSETS_DIR, DATA_PATH, EDU_LABELS,
     FIG_PNG_DIR, GENHLTH_LABELS, INCOME_LABELS, MODEL_RESULTS_DIR,
-    MODELS_DIR, REPORTS_DIR, TABLE_DIR, BASE_DIR
+    MODELS_DIR, TABLE_DIR
 )
 
 st.set_page_config(
@@ -169,12 +169,10 @@ with st.sidebar:
             "5. Machine Learning",
             "6. Model Evaluation",
             "7. Interactive Prediction",
-            "8. Research Report",
-            "9. Methodology & References",
+            "8. Methodology & References",
         ],
     )
     st.markdown("---")
-    st.caption("UCI ID: 891 | N = 253,680 | 21 Predictors")
     st.caption("Experimental Research Tool — Not a Clinical Diagnosis")
 
 
@@ -485,40 +483,9 @@ elif page.startswith("7."):
 
 
 # ---------------------------------------------------------------------------
-# Page 8: Research Report & Downloads
+# Page 8: Methodology & References
 # ---------------------------------------------------------------------------
 elif page.startswith("8."):
-    render_hero("Research Reports & Reproducible Downloads", "Download the complete academic PDF/DOCX reports, Excel workbook, CSV tables, and 300 DPI figures.")
-    c1, c2 = st.columns(2)
-    with c1:
-        st.subheader("Academic Reports")
-        for label, path in [
-            ("Download 26-Section Academic Report (PDF)", REPORTS_DIR / "Diabetes_Research_Report_Academic.pdf"),
-            ("Download 26-Section Academic Report (DOCX)", REPORTS_DIR / "Diabetes_Research_Report_Academic.docx"),
-            ("Download 18-Section Course Report (DOCX)", BASE_DIR / "Diabetes_Research_Report_Final.docx"),
-        ]:
-            if path.exists():
-                st.download_button(label, path.read_bytes(), file_name=path.name, use_container_width=True)
-    with c2:
-        st.subheader("Data Tables & Excel Workbook")
-        xlsx = TABLE_DIR / "Research_Tables.xlsx"
-        if xlsx.exists():
-            st.download_button("Download All Tables Workbook (Research_Tables.xlsx)", xlsx.read_bytes(), file_name=xlsx.name, use_container_width=True)
-        csv_files = sorted(TABLE_DIR.glob("*.csv"))
-        sel_csv = st.selectbox("Select Individual CSV Table", [f.name for f in csv_files])
-        st.download_button(f"Download {sel_csv}", (TABLE_DIR / sel_csv).read_bytes(), file_name=sel_csv, mime="text/csv", use_container_width=True)
-
-    st.subheader("High-Resolution Figures (300 DPI PNG)")
-    pngs = sorted(FIG_PNG_DIR.glob("*.png"))
-    sel_png = st.selectbox("Select Figure to Preview & Download", [p.name for p in pngs])
-    st.image(str(FIG_PNG_DIR / sel_png), use_container_width=True)
-    st.download_button(f"Download {sel_png}", (FIG_PNG_DIR / sel_png).read_bytes(), file_name=sel_png, mime="image/png")
-
-
-# ---------------------------------------------------------------------------
-# Page 9: Methodology & References
-# ---------------------------------------------------------------------------
-elif page.startswith("9."):
     render_hero("Methodology, Limitations & APA 7th References", "Transparent documentation of data provenance, statistical assumptions, limitations, and scholarly citations.")
     st.markdown(
         """
