@@ -12,7 +12,6 @@ import numpy as np
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
-import shap
 import streamlit as st
 
 from config.settings import (
@@ -20,6 +19,7 @@ from config.settings import (
     FIG_PNG_DIR, GENHLTH_LABELS, INCOME_LABELS, MODEL_RESULTS_DIR,
     MODELS_DIR, TABLE_DIR
 )
+from src.evaluation.patient_shap import compute_patient_shap
 
 st.set_page_config(
     page_title="DIABETES INSIGHTS | Research & Predictive Analytics",
@@ -288,9 +288,17 @@ elif page.startswith("3."):
         st.dataframe(t2, use_container_width=True)
         st.subheader("Table 4: Stratified Comparison by Diabetes Status")
         st.dataframe(t4, use_container_width=True)
-        var_sel = st.selectbox("Filter Categorical Distribution (Table 3) by Variable:", t3["Variable"].unique())
-        st.dataframe(t3[t3["Variable"] == var_sel], use_container_width=True)
-        st.download_button("Download Table 3 (CSV)", t3.to_csv(index=False), "table03_categorical_distribution.csv", "text/csv")
+        var_options = ["All"] + list(t3["Variable"].unique())
+        var_sel = st.selectbox("Filter Categorical Distribution (Table 3) by Variable:", var_options)
+        t3_filtered = t3.copy() if var_sel == "All" else t3[t3["Variable"] == var_sel].copy()
+        st.dataframe(t3_filtered, use_container_width=True)
+        dl_name = "table03_categorical_distribution_all.csv" if var_sel == "All" else f"table03_{var_sel}.csv"
+        st.download_button(
+            f"Download Table 3 ({var_sel}) CSV",
+            t3_filtered.to_csv(index=False),
+            dl_name,
+            "text/csv",
+        )
 
     with tab2:
         st.subheader("Table 5: Pearson Chi-Square Tests, Cramer's V (95% CI), and BH FDR q-values")
@@ -471,15 +479,35 @@ elif page.startswith("7."):
             kpi_card(f"Predicted Probability ({model_choice})", f"{prob * 100:.2f}%", pred_cls)
             st.progress(min(max(prob, 0.0), 1.0))
         with r2:
-            if model_choice == "XGBoost":
-                explainer = shap.TreeExplainer(mdl)
-                sv = explainer.shap_values(X_in)[0]
-                contrib = pd.DataFrame({"Feature": ALL_FEATURES, "SHAP_Contribution": sv}).sort_values("SHAP_Contribution", key=np.abs, ascending=False).head(8)
-                fig = px.bar(contrib.sort_values("SHAP_Contribution"), x="SHAP_Contribution", y="Feature", orientation="h",
-                             color="SHAP_Contribution", color_continuous_scale="RdBu_r", title="Top SHAP Feature Contributions (Log-Odds)")
+            try:
+                bg_df = load_df_sample()[ALL_FEATURES].sample(n=500, random_state=42) if model_choice == "Logistic Regression" else None
+                shap_out = compute_patient_shap(model_choice, mdl, X_in, bg_df)
+                contrib = shap_out["contributions_df"]
+                top_contrib = contrib.head(10).sort_values("SHAP_Value")
+                fig = px.bar(
+                    top_contrib,
+                    x="SHAP_Value",
+                    y="Feature",
+                    orientation="h",
+                    color="Direction",
+                    color_discrete_map={
+                        "Positive (+ Risk)": "#D95F02",
+                        "Negative (- Risk)": "#247BA0",
+                        "Neutral (0)": "#7F8C8D",
+                    },
+                    hover_data=["Input_Value", "SHAP_Value"],
+                    title=f"Top 10 SHAP Contributions — {model_choice} ({shap_out['explainer_name']}, {shap_out['scale_label']})",
+                )
+                fig.add_vline(x=0.0, line_dash="dash", line_color="#101B2D")
                 st.plotly_chart(fig, use_container_width=True)
-            else:
-                st.info("Select XGBoost to view exact per-patient SHAP TreeExplainer log-odds contributions.")
+                with st.expander("View Full Per-Patient SHAP Feature Contributions Table"):
+                    st.dataframe(contrib, use_container_width=True, height=320)
+                st.caption(
+                    "Note: SHAP values describe how each feature contributes to this model's predicted output "
+                    "for the entered profile; they do not represent causal effects."
+                )
+            except Exception as exc:
+                st.error(f"Unable to compute SHAP explanation for {model_choice}: {exc}")
 
 
 # ---------------------------------------------------------------------------

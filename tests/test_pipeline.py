@@ -97,3 +97,43 @@ def test_reports_notebooks_and_app():
 
     assert (BASE_DIR / "app.py").exists()
     assert (BASE_DIR / "PROJECT_AUDIT_REPORT.md").exists()
+
+
+def test_patient_shap_all_four_models():
+    from src.evaluation.patient_shap import compute_patient_shap
+    df = load_dataset(DATA_PATH)
+    X_bg = df[ALL_FEATURES].sample(n=200, random_state=42)
+    p1 = df[ALL_FEATURES].iloc[[0]]
+    p2 = df[ALL_FEATURES].iloc[[1]]
+
+    expected = {
+        "Logistic Regression": ("logistic_regression.joblib", "LinearExplainer"),
+        "Decision Tree": ("decision_tree.joblib", "TreeExplainer"),
+        "Random Forest": ("random_forest.joblib", "TreeExplainer"),
+        "XGBoost": ("xgboost.joblib", "TreeExplainer"),
+    }
+    for name, (fname, exp_name) in expected.items():
+        mdl = joblib.load(MODELS_DIR / fname)
+        out1 = compute_patient_shap(name, mdl, p1, X_bg if name == "Logistic Regression" else None)
+        out2 = compute_patient_shap(name, mdl, p2, X_bg if name == "Logistic Regression" else None)
+        assert out1["explainer_name"] == exp_name
+        c1, c2 = out1["contributions_df"], out2["contributions_df"]
+        assert list(c1.columns) == ["Feature", "Input_Value", "SHAP_Value", "Direction"]
+        assert len(c1) == len(ALL_FEATURES)
+        # Ensure explanations actually change when patient changes
+        assert not c1.set_index("Feature")["SHAP_Value"].equals(c2.set_index("Feature")["SHAP_Value"])
+
+
+def test_table3_filtered_csv_export():
+    import io
+    t3 = pd.read_csv(TABLE_DIR / "table03_categorical_distribution.csv")
+    for sel in ["Diabetes_binary", "HighBP", "All"]:
+        t3_filtered = t3.copy() if sel == "All" else t3[t3["Variable"] == sel].copy()
+        csv_bytes = t3_filtered.to_csv(index=False)
+        reloaded = pd.read_csv(io.StringIO(csv_bytes))
+        assert list(reloaded.columns) == list(t3.columns)
+        if sel == "All":
+            assert len(reloaded) == len(t3)
+        else:
+            assert set(reloaded["Variable"].unique()) == {sel}
+            assert len(reloaded) == int((t3["Variable"] == sel).sum())
